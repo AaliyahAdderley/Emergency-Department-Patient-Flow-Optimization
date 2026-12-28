@@ -6,6 +6,14 @@
 
 *Academic case study · Lean Six Sigma DMAIC framework · Proposed pilot*
 
+## Interactive dashboard
+
+[Open the private dashboard](https://ed-flow-aaliyah-adderley.sweetsiren1024.chatgpt.site) · [View the standalone HTML](index.html)
+
+To run it offline, download `index.html` and open it in a browser. No installation is required.
+
+Start with **Both targets** to see the modeled 3h 31m visit. Move **Other steps** to 31 minutes to reach three hours, or choose **Half the savings** to test a smaller change. The ring measures progress toward closing the 51-minute gap. All changes are hypothetical.
+
 ## Define the problem
 
 Patients in this case spent nearly four hours in the emergency department. Seven percent left before being seen. The case also reports 68% positive patient feedback. My goal is to identify where to investigate delays before recommending a change to staffing or workflow.
