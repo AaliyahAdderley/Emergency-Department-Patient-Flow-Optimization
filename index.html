@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency department flow | Aaliyah Adderley</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f8;color:#102f44;font:15px/1.5 system-ui,sans-serif;--sea:#007b73;--ink:#102f44;--muted:#506779}
+main,header>div{max-width:1160px;margin:auto;padding:0 28px}
+header{background:#102f44;color:white}header>div,.flex,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header>div{height:68px}header b{display:flex;align-items:center;gap:12px}header span{color:#c5dbe3;font-size:13px}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.15;letter-spacing:-.045em}h2{font-size:20px;letter-spacing:-.03em}
+.intro{margin:32px 0 22px}.over{font-size:11px;letter-spacing:.14em;font-weight:750;text-transform:uppercase;color:var(--sea);margin-bottom:7px}
+button,select{border:1px solid #c6d7de;background:white;color:var(--ink);border-radius:9px;padding:10px 13px;cursor:pointer;font:600 14px system-ui}
+button:hover,select:hover{background:#eefbf9}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #308aca;outline-offset:3px}
+.stats,.grid{display:grid;gap:18px}.stats{grid-template-columns:repeat(4,1fr)}article,details{background:white;border:1px solid #dae5e9;border-radius:16px;padding:24px}
+.stats article{padding:18px 21px}.stats b{font-size:30px;letter-spacing:-.04em;display:block;margin:3px 0}.stats span,label{font-weight:620;font-size:14px}
+small,p,footer{color:var(--muted);font-size:14px}.stats small{font-size:13px}.grid{grid-template-columns:1.12fr 1fr;margin:18px 0}
+.control{margin-top:20px}.control output{font-weight:700;color:var(--sea);background:#def6f1;border-radius:7px;padding:3px 9px;white-space:nowrap;font-size:14px}
+input{width:100%;margin:9px 0 0;cursor:pointer;accent-color:var(--sea);height:20px}
+.note{border-top:1px solid #dae5e9;padding-top:14px;margin-top:18px;font-size:13px}
+.result{background:#10374b;color:white;border:none;display:flex;flex-direction:column;justify-content:space-between}
+.result .over{color:#76e3cb}.result p,.result small{color:#c6dce4}.dial{position:relative;width:215px;margin:12px auto}.dial svg{display:block;width:100%;transform:rotate(-90deg)}
+.center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.center b{font-size:44px;letter-spacing:-.06em;line-height:1.2}
+.split{display:grid;grid-template-columns:1fr 1fr;text-align:center;margin-bottom:15px}.split b{font-size:25px;display:block}.split div+div{border-left:1px solid #466477}
+.result p{background:#21495c;border-radius:10px;padding:13px 16px}.result strong{color:#80efd6}
+.bar{display:flex;overflow:hidden;height:18px;border-radius:6px;margin:17px 0;background:#e0e8ed}.bar i{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px 25px;font-size:13px}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:7px}
+details{margin-top:18px}summary{cursor:pointer;font-weight:700}summary:after{content:"+";font-size:20px}details[open] summary:after{content:"−"}details p{margin-top:12px;max-width:90ch}footer{padding:24px 0 40px}a{color:var(--sea)}
+@media(max-width:850px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:570px){main,header>div{padding:0 14px}header span{display:none}.stats,.grid{gap:10px}.stats article{padding:13px}.stats b{font-size:25px}.stats span{font-size:13px}article,details{padding:17px}.intro,.options{align-items:start;flex-direction:column}.intro{margin:22px 0 15px}.intro button{display:none}.dial{width:175px}.control{margin-top:17px}}
+@media print{header,button,select,input{display:none}body{background:white;print-color-adjust:exact}.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}article{break-inside:avoid}details{display:none}}
+</style>
+<header><div><b><svg width="38" height="34" viewBox="0 0 38 34" aria-hidden="true"><path d="M1 18h9l5-14 7 26 5-16 3 4h7" stroke="#69e2c8" stroke-width="3" fill="none" stroke-linejoin="round"/></svg>Aaliyah Adderley, PMP</b><span>Healthcare MBA &nbsp; / &nbsp; Florida International University</span></div></header>
+<main>
+<div class="flex intro"><div><div class="over">Academic case study &nbsp; / &nbsp; Lean Six Sigma</div><h1>Emergency department flow</h1></div><button onclick="window.print()">Print scenario</button></div>
+<section aria-label="Case baseline" class="stats">
+<article><span>Length of stay</span><b>3h 51m</b><small>51 min above goal</small></article>
+<article><span>Time to provider</span><b>38 min</b><small>Target ≤ 30 min</small></article>
+<article><span>Diagnostic turnaround</span><b>42 min</b><small>Target ≤ 30 min</small></article>
+<article><span>Left without being seen</span><b>7%</b><small>Case baseline</small></article>
+</section>
+<section class="grid">
+<article>
+<div class="flex options"><h2>Scenario planner</h2><select id="preset" aria-label="Scenario"><option value="0">Baseline</option><option selected value="1">Both targets</option><option value="2">Half the savings</option><option value="3">Close the gap</option><option value="4" disabled>Custom</option></select></div>
+<p style="margin-top:9px">Adjust minutes saved per visit to explore the three-hour goal.</p>
+<div id="controls"></div>
+<p class="note">The model assumes each minute saved shortens the same visit. Overlapping steps and visits without tests may reduce the actual benefit.</p>
+</article>
+<article class="result" aria-live="polite">
+<div class="flex"><div class="over">Modeled length of stay</div><small>Goal ≤ 3h</small></div>
+<div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="53" fill="none" stroke="#31586a" stroke-width="8"/><circle id="arc" cx="60" cy="60" r="53" fill="none" stroke="#6de2c8" stroke-width="8" pathLength="51" stroke-linecap="round"/></svg><div class="center"><b id="stay"></b><small id="percent"></small></div></div>
+<div class="split"><div><b id="saved"></b><small>Time saved</small></div><div><b id="gap"></b><small>Above goal</small></div></div>
+<p id="insight"></p>
+</article>
+</section>
+<article><h2>Where the 51 minutes come from</h2><div class="bar" id="bar" aria-hidden="true"></div><div class="legend" id="legend"></div></article>
+<details><summary>How the model works</summary><p id="formula"></p><p>The ring shows the share of the 51-minute gap closed. The first two sliders stop at the case targets. The third allows up to 51 hypothetical minutes from other steps, including time after results. This range represents the full gap and does not estimate achievable savings.</p><p>All baseline values are rounded course figures. The case does not specify whether times are means or medians. No patient records or observed pilot results are included.</p></details>
+<details><summary>What to investigate on a peak shift</summary><p>Compare 9 a.m.–2 p.m. and 5–9 p.m. with other shifts, separating visits by acuity and admission status. Measure time from the last required result to the decision, then from decision to departure.</p><p>If results regularly wait for review, pilot a shared review list. Compare median and 90th-percentile waits on matched shifts. Monitor the 7% baseline for leaving without being seen, 68% positive patient feedback and 72-hour returns before expanding.</p></details>
+<footer>Academic simulation · Aaliyah Adderley, PMP · <a href="https://www.linkedin.com/in/aaliyah-adderley-360447184/">LinkedIn</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const labels=['Time to first provider','Diagnostic turnaround','Other steps (hypothetical)'];
+const scenarios=[[0,0,0],[8,12,0],[4,6,0],[8,12,31]];
+const preset=el('preset');
+const sliders=labels.map((label,i)=>{
+ const box=document.createElement('div');
+ box.className='control';
+ box.innerHTML='<div class="flex"><label for="s'+i+'">'+label+'</label><output id="v'+i+'" for="s'+i+'"></output></div><input type="range" min="0" max="'+[8,12,51][i]+'" id="s'+i+'"><small id="hint'+i+'"></small>';
+ el('controls').append(box);
+ const input=box.querySelector('input');
+ input.oninput=render;
+ return input;
+});
+function render(){
+ const values=sliders.map(x=>Number(x.value));
+ const total=values.reduce((a,b)=>a+b,0), stay=231-total, gap=stay-180;
+ const match=scenarios.findIndex(s=>s.every((x,i)=>x===values[i]));
+ preset.value=match<0?4:match;
+ values.forEach((v,i)=>{
+ el('v'+i).textContent=v+' min saved';
+ sliders[i].setAttribute('aria-valuetext',v+' minutes saved');
+ const base=[38,42][i];
+ el('hint'+i).textContent=i===2?'Explore additional savings beyond the two targets.':base+' → '+(base-v)+' min · '+(base-v===30?'Target met':(base-v-30)+' min above target');
+ });
+ el('stay').textContent=Math.floor(stay/60)+'h '+String(stay%60).padStart(2,'0')+'m';
+ el('percent').textContent=Math.min(100,Math.round(total/51*100))+'% of gap closed';
+ el('arc').style.strokeDasharray=Math.min(total,51)+' 51';
+ el('arc').style.opacity=total?1:0;
+ el('saved').textContent=total+' min';
+ el('gap').textContent=Math.max(0,gap)+' min';
+ el('insight').innerHTML=gap>0?'Another <strong>'+gap+' min</strong> would be needed. Check how long patients wait after results are available.':gap===0?'<strong>Goal reached in this scenario.</strong> Verify the assumed savings on matched shifts.':'This scenario finishes <strong>'+(-gap)+' min below goal.</strong> Validate the assumptions before planning a pilot.';
+ el('formula').textContent='231 − '+values.join(' − ')+' = '+stay+' minutes per visit. The goal is 180 minutes.';
+ const colors=['#007c75','#4276b6','#9561a6','#d6e0e6'];
+ const parts=[...values,Math.max(0,gap)];
+ el('bar').innerHTML=parts.map((v,i)=>'<i style="flex:'+v+';background:'+colors[i]+'"></i>').join('');
+ el('legend').innerHTML=parts.map((v,i)=>'<span style="--c:'+colors[i]+'">'+['Provider','Diagnostics','Other steps','Remaining gap'][i]+' <b>'+v+' min</b></span>').join('');
+ el('bar').previousElementSibling.textContent=total>51?'Modeled savings · '+total+' minutes':'Breakdown of the 51-minute gap';
+}
+preset.onchange=()=>{const vals=scenarios[preset.value];sliders.forEach((x,i)=>x.value=vals[i]);render()};
+preset.onchange();
+</script></html>
